@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klint's World | Roblox Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+:root{
+  --blue:#2563eb;
+  --yellow:#facc15;
+  --dark:#111827;
+  --card:#1f2937;
+}
+
+body{
+  font-family:Nunito,sans-serif;
+  background:var(--dark);
+  color:white;
+}
+
+nav{
+  background:#172554;
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:3px solid var(--blue);
+}
+
+.logo{
+  font-family:'Press Start 2P';
+  font-size:12px;
+  color:var(--yellow);
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+  font-size:12px;
+}
+
+nav a:hover{
+  color:var(--yellow);
+}
+
+section{
+  padding:85px 8%;
+  scroll-margin-top:65px;
+}
+
+.section-title{
+  font-family:'Press Start 2P';
+  font-size:19px;
+  text-align:center;
+  margin-bottom:45px;
+  color:var(--yellow);
+  line-height:1.8;
+}
+
+#home{
+  min-height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(15,23,42,.85),rgba(15,23,42,.9)),url('images/roblox-background.jpg') center/cover;
+}
+
+.home-content{
+  max-width:750px;
+}
+
+.home-content h1{
+  font-family:'Press Start 2P';
+  font-size:34px;
+  line-height:1.8;
+  color:var(--yellow);
+}
+
+.home-content p{
+  font-size:18px;
+  margin:20px 0;
+  line-height:1.8;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--blue);
+  padding:10px 18px;
+  margin-bottom:20px;
+  border:2px solid white;
+  font-weight:900;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--yellow);
+  color:#111827;
+  padding:14px 25px;
+  margin-top:15px;
+  text-decoration:none;
+  font-weight:900;
+  border:3px solid white;
+  box-shadow:4px 4px 0 #1d4ed8;
+  cursor:pointer;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+#about,#hobbies,#achievements,#goals,#contact{
+  background:#172554;
+}
+
+.profile{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:55px;
+  flex-wrap:wrap;
+}
+
+.avatar-area{
+  width:350px;
+  max-width:100%;
+  text-align:center;
+}
+
+#avatarCanvas{
+  width:100%;
+  height:460px;
+  display:block;
+  cursor:grab;
+  touch-action:none;
+  outline:none;
+  background:#172554;
+}
+
+#avatarCanvas:active{
+  cursor:grabbing;
+}
+
+.avatar-area p{
+  color:var(--yellow);
+  font-weight:900;
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.7;
+}
+
+#realProfile{
+  display:none;
+  width:260px;
+  height:330px;
+  object-fit:cover;
+  border:5px solid var(--yellow);
+  cursor:pointer;
+  margin:auto;
+  box-shadow:6px 6px 0 #1e3a8a;
+}
+
+.about-text{
+  max-width:550px;
+}
+
+.about-text h3{
+  color:var(--yellow);
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+.about-text p{
+  line-height:1.9;
+  margin-bottom:15px;
+}
+
+#memories,#skills,#gallery{
+  background:#111827;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:var(--card);
+  border:3px solid #3b82f6;
+  padding:22px;
+  box-shadow:5px 5px 0 #1e3a8a;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-7px);
+}
+
+.card h3{
+  color:var(--yellow);
+  margin:15px 0;
+  font-size:21px;
+}
+
+.card p{
+  line-height:1.7;
+  color:#d1d5db;
+}
+
+/* IMAGE BOXES */
+
+.image-box{
+  width:100%;
+  height:190px;
+  min-height:190px;
+  flex-shrink:0;
+  background:#111827;
+  border:3px dashed #60a5fa;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#dbeafe;
+  text-align:center;
+  overflow:hidden;
+}
+
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* SHOW THE ENTIRE FRIENDS PICTURE */
+
+.friends-image img{
+  object-fit:contain;
+}
+
+.image-box video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:#000;
+}
+
+/* MUGKAPE THREE-PICTURE GRID */
+
+.mugkape-photo-grid{
+  width:100%;
+  height:190px;
+  min-height:190px;
+  max-height:190px;
+  flex:0 0 190px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:5px;
+  padding:5px;
+  overflow:hidden;
+}
+
+.mugkape-photo-grid img{
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:cover;
+  border-radius:3px;
+}
+
+.mugkape-photo-grid img:nth-child(3){
+  grid-column:1 / 3;
+  width:50%;
+  justify-self:center;
+}
+
+.hobby-icon{
+  font-size:40px;
+  margin-top:15px;
+}
+
+.skill{
+  margin-bottom:25px;
+}
+
+.skill p{
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.bar{
+  background:#374151;
+  height:18px;
+  border:2px solid white;
+}
+
+.fill{
+  background:var(--yellow);
+  height:100%;
+}
+
+.goal-box{
+  background:var(--card);
+  padding:30px;
+  border-left:6px solid var(--yellow);
+  margin-bottom:20px;
+}
+
+.goal-box h3{
+  color:var(--yellow);
+  margin-bottom:15px;
+}
+
+.goal-box p{
+  line-height:1.8;
+}
+
+/* UPDATED PHOTO GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  align-items:stretch;
+}
+
+.gallery-item{
+  background:var(--card);
+  padding:12px;
+  border:3px solid #3b82f6;
+  box-shadow:5px 5px 0 #1e3a8a;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.gallery-item:hover{
+  transform:translateY(-7px);
+}
+
+.gallery-image{
+  width:100%;
+  height:200px;
+  flex-shrink:0;
+  background:#111827;
+  border:2px dashed #60a5fa;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.gallery-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.gallery-item h3{
+  color:var(--yellow);
+  text-align:center;
+  font-size:17px;
+  margin:15px 0 8px;
+}
+
+.gallery-item p{
+  color:#d1d5db;
+  text-align:center;
+  font-size:13px;
+  line-height:1.7;
+  padding:0 5px 10px;
+  font-weight:600;
+  overflow-wrap:break-word;
+}
+
+#contact{
+  text-align:center;
+}
+
+#contact p{
+  line-height:2;
+  margin:15px 0;
+}
+
+footer{
+  background:#030712;
+  text-align:center;
+  padding:25px;
+  color:#9ca3af;
+  font-size:13px;
+}
+
+/* CONTACT BUTTONS */
+
+.contact-buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:25px;
+}
+
+.contact-btn{
+  display:inline-block;
+  padding:13px 24px;
+  text-decoration:none;
+  font-weight:900;
+  color:white;
+  border:3px solid white;
+  box-shadow:4px 4px 0 #1e3a8a;
+  transition:.3s;
+}
+
+.contact-btn:hover{
+  transform:translateY(-5px);
+}
+
+.facebook-btn{
+  background:#1877f2;
+}
+
+.instagram-btn{
+  background:#c13584;
+}
+
+.email-btn{
+  background:#d44638;
+}
+
+/* TABLET */
+
+@media(max-width:850px){
+  nav{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav ul{
+    justify-content:center;
+  }
+
+  nav a{
+    font-size:11px;
+  }
+
+  .home-content h1{
+    font-size:24px;
+  }
+
+  .section-title{
+    font-size:15px;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+  section{
+    padding:65px 6%;
+  }
+
+  .home-content h1{
+    font-size:20px;
+  }
+
+  .home-content p{
+    font-size:15px;
+  }
+
+  .logo{
+    font-size:10px;
+  }
+
+  #avatarCanvas{
+    height:400px;
+  }
+
+  .avatar-area{
+    width:100%;
+  }
+
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+  }
+
+  .gallery-item{
+    padding:8px;
+  }
+
+  .gallery-image{
+    height:150px;
+  }
+
+  .gallery-item h3{
+    font-size:14px;
+  }
+
+  .gallery-item p{
+    font-size:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">KLINT'S WORLD</div>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+    <li><a href="#memories">Memories</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+  <div class="home-content">
+    <span class="tag">PLAYER 001 • WELCOME!</span>
+
+    <h1>WELCOME TO KLINT'S WORLD</h1>
+
+    <p>Hey there, player! Welcome to my personal world. Get ready to explore my hobbies, memories, achievements, and everything that makes me who I am.</p>
+
+    <p><b>PLAYER NAME:</b> Klint</p>
+
+    <a href="#about" class="btn">START EXPLORING →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <h2 class="section-title">PLAYER PROFILE</h2>
+
+  <div class="profile">
+    <div class="avatar-area">
+      <canvas id="avatarCanvas"></canvas>
+
+      <img src="pfp.jpg" id="realProfile" alt="Klint's profile picture" onclick="toggleProfile()">
+
+      <p id="avatarInstruction">
+        CLICK MY CHARACTER TO REVEAL MY REAL PICTURE!
+        <br>DRAG TO ROTATE 360°
+      </p>
+    </div>
+
+    <div class="about-text">
+      <h3>Hey! I'm Klint.</h3>
+
+      <p>My name is <b>Klint Filip Ananca Ingente</b>, but you can simply call me Klint. I'm someone who enjoys expressing myself through music and discovering new experiences.</p>
+
+      <p>I also enjoy being a barista at our family coffee shop, Mugkape, located in Pitogo. Being part of our own business has given me an opportunity to learn more about preparing drinks and serving people.</p>
+
+      <p>I believe life is meant to be experienced. I want to enjoy the little things, explore the world, and eventually give my family the comfortable life they deserve.</p>
+
+      <span class="tag">STATUS: EXPLORING LIFE</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+
+<section id="hobbies">
+  <h2 class="section-title">MY HOBBIES & INTERESTS</h2>
+
+  <div class="cards">
+
+<div class="card">
+  <div class="image-box">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      width="100%"
+    >
+      <source src="singing.mp4" type="video/mp4">
+      Sorry, your browser does not support this video.
+    </video>
+  </div>
+
+  <div class="hobby-icon">🎤</div>
+
+  <h3>Singing</h3>
+
+  <p>Singing is one of the things I enjoy doing. Whether I'm singing for fun or just enjoying my favorite songs, music gives me a way to express myself and enjoy my free time.</p>
+</div>
+
+    <div class="card">
+      <div class="image-box">
+        <img src="mugkape(1).jpg" alt="A coffee that I personally made">
+      </div>
+
+      <div class="hobby-icon">☕</div>
+
+      <h3>Being a Barista</h3>
+
+      <p>Aside from singing, I enjoy being a barista at our very own coffee shop, Mugkape. I get to prepare drinks, serve customers, and experience the fun and challenges of running a coffee business.</p>
+    </div>
+
+    <div class="card">
+      <div class="image-box mugkape-photo-grid">
+        <img src="mugkape(2).jpg" alt="Mugkape photo 1">
+        <img src="mugkape(3).jpg" alt="Mugkape photo 2">
+        <img src="mugkape(4).jpg" alt="Mugkape photo 3">
+      </div>
+
+      <div class="hobby-icon">🏪</div>
+
+      <h3>Mugkape</h3>
+
+      <p>Mugkape is our family coffee shop located in Pitogo, established in 2022. It is a place where I get to learn, gain experience, and be part of something that our family has built.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories">
+  <h2 class="section-title">UNFORGETTABLE MEMORIES</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="image-box">
+        <img src="band.jpg" alt="First band experience">
+      </div>
+
+      <h3>My First Band Experience</h3>
+
+      <p>This was unforgettable for me because it was my first time being part of a band. It was such a great feeling because I got to step out of my comfort zone. Instead of just staying at home and keeping to myself, I had the chance to socialize, meet people, and experience something new.</p>
+    </div>
+
+    <div class="card">
+      <div class="image-box friends-image">
+        <img src="friends(1).jpg" alt="Friends memory">
+      </div>
+
+      <h3>Moments With Friends</h3>
+
+      <p>Spending time with friends, sharing stories, and enjoying random adventures are memories that make life more fun and worth remembering.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+  <h2 class="section-title">MY ACHIEVEMENTS</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="hobby-icon">☕</div>
+
+      <h3>Barista Experience</h3>
+
+      <p>Gaining experience in preparing coffee and serving customers at our family business, Mugkape.</p>
+    </div>
+
+    <div class="card">
+      <div class="hobby-icon">📚</div>
+
+      <h3>Learning New Things</h3>
+
+      <p>Continuously learning new skills, improving my abilities, and gaining knowledge through everyday experiences.</p>
+    </div>
+
+    <div class="card">
+      <div class="hobby-icon">🌟</div>
+
+      <h3>Personal Growth</h3>
+
+      <p>Becoming more responsible, gaining confidence, and learning how to handle different challenges in life.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <h2 class="section-title">MY SKILLS & TALENTS</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>My Abilities</h3>
+
+      <div class="skill">
+        <p>☕ Coffee Preparation</p>
+        <div class="bar">
+          <div class="fill" style="width:85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>🎤 Singing</p>
+        <div class="bar">
+          <div class="fill" style="width:85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>🤝 Customer Service</p>
+        <div class="bar">
+          <div class="fill" style="width:80%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p>💬 Communication</p>
+        <div class="bar">
+          <div class="fill" style="width:80%"></div>
+        </div>
+      </div>
+
+      <p style="margin-top:15px;font-size:12px">
+        *Sample skill levels. Adjust as needed.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- GOALS -->
+
+<section id="goals">
+  <h2 class="section-title">MY DREAMS & FUTURE GOALS</h2>
+
+  <div class="goal-box">
+    <h3>🎯 Short-Term Goal</h3>
+
+    <p>My short-term goal is to make the most out of my present life. I want to experience new things, discover different places, and enjoy every opportunity that comes my way. I also want to continue improving myself and learning things that will help me in the future.</p>
+  </div>
+
+  <div class="goal-box">
+    <h3>🌎 Long-Term Goal</h3>
+
+    <p>My long-term goal is to explore as much of the world as I can, create unforgettable experiences, and live a life full of stories worth sharing. More importantly, I want to become successful enough to give my parents a good and comfortable life as a way of giving back for everything they have done for me.</p>
+  </div>
+
+  <div class="goal-box">
+    <h3>🚀 My Five-Year Vision</h3>
+
+    <p>In the next five years, I see myself becoming more independent, financially stable, and capable of supporting my family. I hope to travel to different places, experience new adventures, and continue growing as a person.</p>
+  </div>
+
+  <div class="goal-box">
+    <h3>💡 How I Will Achieve Them</h3>
+
+    <p>I will work hard, stay open to opportunities, and continue developing my skills. I know that achieving my dreams takes time, but I am willing to put in the effort. I want to enjoy the journey while making sure that my family remains one of my biggest priorities.</p>
+  </div>
+</section>
+
+<!-- UPDATED PHOTO GALLERY -->
+
+<section id="gallery">
+  <h2 class="section-title">MY PHOTO GALLERY</h2>
+
+  <div class="gallery">
+
+    <div class="gallery-item">
+      <div class="gallery-image">
+        <img src="kandt.jpg" alt="Mama Kamia and Lola Tesit">
+      </div>
+
+      <h3>The Important Women in My Life</h3>
+
+      <p>These are two special people who hold an important place in my life. I will always treasure the love, memories, and moments I share with them.</p>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image">
+        <img src="k.jpg" alt="Kazzmyr">
+      </div>
+
+      <h3>Kazzmyr</h3>
+
+      <p>This is Kazzmyr, someone who has become part of my memories and experiences. I'm glad to have shared moments together.</p>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image">
+        <img src="friends.jpg" alt="With Friends">
+      </div>
+
+      <h3>With Friends</h3>
+
+      <p>Some of my favorite memories are the simple moments spent with friends, sharing laughs, stories, and unforgettable experiences.</p>
+    </div>
+
+    <div class="gallery-item">
+      <div class="gallery-image">
+        <img src="roi.jpg" alt="Roi my best friend">
+      </div>
+
+      <h3>Roi, My BFF</h3>
+
+      <p>Roi is my best friend, and our friendship is all about the good times. We always find ways to have fun, laugh, and create happy memories together. Being with him makes ordinary moments more enjoyable. I'm grateful to have a friend who brings positive energy into my life. Our friendship is full of ups, with no downs, and I hope it stays that way for a long time.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <h2 class="section-title">CONNECT WITH ME</h2>
+
+  <p>Thanks for visiting my world! I hope you enjoyed exploring my little corner of the internet.</p>
+
+  <p>Feel free to connect with me through my social media accounts!</p>
+
+  <div class="contact-buttons">
+
+    <a href="https://www.facebook.com/sselefil?mibextid=wwXIfr&rdid=KsHHBE6Ez0WxRZ4d&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CUfUGj4U2%2F%3Fmibextid%3DwwXIfr"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="contact-btn facebook-btn">
+       FACEBOOK
+    </a>
+
+    <a href="https://www.instagram.com/k.lmnopqrstuvwx"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="contact-btn instagram-btn">
+       INSTAGRAM
+    </a>
+
+    <a href="mailto:ingenteklint02@gmail.com"
+       class="contact-btn email-btn">
+       EMAIL ME
+    </a>
+
+  </div>
+
+  <p>Until our next adventure, player!</p>
+
+  <a href="#home" class="btn">BACK TO TOP ↑</a>
+</section>
+
+<footer>
+  <p>© 2026 Klint's World | Roblox Portfolio</p>
+</footer>
+
+<!-- THREE.JS ROBLOX AVATAR -->
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const canvas=document.getElementById('avatarCanvas');
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color('#172554');
+
+const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
+camera.position.set(0,2.05,10.8);
+camera.lookAt(0,1.55,0);
+
+const renderer=new THREE.WebGLRenderer({
+  canvas,
+  antialias:true,
+  alpha:false
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x536080,2.1));
+
+const keyLight=new THREE.DirectionalLight(0xffffff,2.8);
+keyLight.position.set(4,8,7);
+keyLight.castShadow=true;
+scene.add(keyLight);
+
+const fillLight=new THREE.DirectionalLight(0xffffff,1.4);
+fillLight.position.set(-5,3,5);
+scene.add(fillLight);
+
+const avatar=new THREE.Group();
+scene.add(avatar);
+
+const mat=(color,roughness=0.85)=>{
+  return new THREE.MeshStandardMaterial({color,roughness});
+};
+
+const skin=mat('#f2c49b');
+const hair=mat('#211914');
+const shirt=mat('#f4f0e8');
+const apron=mat('#70452f');
+const pants=mat('#293346');
+const shoes=mat('#171b25');
+const eyeMat=mat('#211914');
+const mouthMat=mat('#5b3028');
+const gold=mat('#d6aa54');
+
+function rounded(w,h,d,x,y,z,material,radius=0.07){
+  const geo=new RoundedBoxGeometry(
+    w,
+    h,
+    d,
+    4,
+    Math.min(radius,w/4,h/4,d/4)
+  );
+
+  const mesh=new THREE.Mesh(geo,material);
+
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+
+  avatar.add(mesh);
+
+  return mesh;
+}
+
+/* FEET AND LEGS */
+
+rounded(0.58,0.23,0.78,-0.31,-0.49,0.13,shoes,0.075);
+rounded(0.58,0.23,0.78,0.31,-0.49,0.13,shoes,0.075);
+
+rounded(0.53,1.08,0.55,-0.31,0.12,0,pants,0.075);
+rounded(0.53,1.08,0.55,0.31,0.12,0,pants,0.075);
+
+/* TORSO AND APRON */
+
+rounded(1.28,1.28,0.68,0,1.38,0,shirt,0.12);
+rounded(0.91,0.88,0.09,0,1.31,0.385,apron,0.055);
+rounded(0.69,0.46,0.10,0,1.87,0.385,apron,0.055);
+
+rounded(0.13,0.58,0.11,-0.29,2.08,0.38,apron,0.045);
+rounded(0.13,0.58,0.11,0.29,2.08,0.38,apron,0.045);
+
+rounded(0.40,0.23,0.045,0,1.15,0.45,hair,0.025);
+rounded(0.35,0.12,0.035,0,1.57,0.455,gold,0.025);
+
+/* SLEEVES, ARMS AND HANDS */
+
+rounded(0.43,0.53,0.49,-0.83,1.77,0,shirt,0.09);
+rounded(0.43,0.53,0.49,0.83,1.77,0,shirt,0.09);
+
+rounded(0.35,0.77,0.39,-0.85,1.12,0,skin,0.085);
+rounded(0.35,0.77,0.39,0.85,1.12,0,skin,0.085);
+
+rounded(0.36,0.28,0.40,-0.85,0.62,0,skin,0.07);
+rounded(0.36,0.28,0.40,0.85,0.62,0,skin,0.07);
+
+/* HEAD */
+
+rounded(1.12,1.08,0.94,0,2.76,0,skin,0.12);
+
+/* HAIR */
+
+rounded(1.17,0.25,1.00,0,3.30,-0.015,hair,0.09);
+rounded(0.22,0.31,0.94,-0.47,3.12,0,hair,0.075);
+rounded(0.22,0.31,0.94,0.47,3.12,0,hair,0.075);
+rounded(0.54,0.17,0.24,0,3.19,0.40,hair,0.07);
+
+/* BARISTA CAP */
+
+rounded(1.04,0.20,0.91,0,3.49,-0.04,apron,0.085);
+rounded(1.18,0.075,0.98,0,3.39,0.055,apron,0.035);
+rounded(0.42,0.055,0.035,0,3.49,0.43,gold,0.018);
+
+/* FACE DETAILS */
+
+rounded(0.115,0.13,0.035,-0.235,2.83,0.485,eyeMat,0.025);
+rounded(0.115,0.13,0.035,0.235,2.83,0.485,eyeMat,0.025);
+
+/* NOSE */
+
+rounded(0.10,0.10,0.075,0,2.68,0.515,skin,0.025);
+
+/* MUSTACHE */
+
+rounded(0.22,0.085,0.045,-0.115,2.54,0.515,hair,0.035);
+rounded(0.22,0.085,0.045,0.115,2.54,0.515,hair,0.035);
+
+/* SMILE */
+
+const smileCurve=new THREE.QuadraticBezierCurve3(
+  new THREE.Vector3(-0.13,2.405,0.516),
+  new THREE.Vector3(0,2.355,0.535),
+  new THREE.Vector3(0.13,2.405,0.516)
+);
+
+const smileGeo=new THREE.TubeGeometry(
+  smileCurve,
+  20,
+  0.018,
+  8,
+  false
+);
+
+const smile=new THREE.Mesh(smileGeo,mouthMat);
+avatar.add(smile);
+
+/* EARS */
+
+rounded(0.14,0.25,0.18,-0.59,2.75,0,skin,0.045);
+rounded(0.14,0.25,0.18,0.59,2.75,0,skin,0.045);
+
+/* CIRCULAR DISPLAY PLATFORM */
+
+const platform=new THREE.Mesh(
+  new THREE.CylinderGeometry(2.05,2.05,0.12,64),
+  mat('#3155c8')
+);
+
+platform.position.y=-0.67;
+platform.receiveShadow=true;
+scene.add(platform);
+
+/* AVATAR CONTROLS */
+
+const controls=new OrbitControls(camera,renderer.domElement);
+
+controls.target.set(0,1.50,0);
+controls.enableDamping=true;
+controls.dampingFactor=0.065;
+controls.enableZoom=true;
+controls.minDistance=8.5;
+controls.maxDistance=13;
+controls.enablePan=false;
+controls.autoRotate=true;
+controls.autoRotateSpeed=1.4;
+controls.minPolarAngle=0.72;
+controls.maxPolarAngle=2.35;
+
+controls.update();
+
+/* RESPONSIVE AVATAR */
+
+function resizeAvatar(){
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+
+  if(!w||!h)return;
+
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(w,h,false);
+}
+
+window.addEventListener('resize',resizeAvatar);
+
+if('ResizeObserver' in window){
+  new ResizeObserver(resizeAvatar).observe(canvas);
+}
+
+/* ANIMATION */
+
+function animate(){
+  requestAnimationFrame(animate);
+
+  controls.update();
+  renderer.render(scene,camera);
+}
+
+resizeAvatar();
+animate();
+
+/* TOGGLE REAL PROFILE PICTURE */
+
+window.toggleProfile=function(){
+  const avatarCanvas=document.getElementById('avatarCanvas');
+  const profile=document.getElementById('realProfile');
+  const instruction=document.getElementById('avatarInstruction');
+
+  const showingAvatar=getComputedStyle(avatarCanvas).display!=='none';
+
+  avatarCanvas.style.display=showingAvatar?'none':'block';
+  profile.style.display=showingAvatar?'block':'none';
+
+  controls.enabled=!showingAvatar;
+
+  instruction.innerHTML=showingAvatar
+    ?'CLICK MY PICTURE TO RETURN TO MY ROBLOX AVATAR!'
+    :'CLICK MY CHARACTER TO REVEAL MY REAL PICTURE!<br>DRAG TO ROTATE 360°';
+
+  if(!showingAvatar){
+    resizeAvatar();
+  }
+};
+
+/* CLICK CHARACTER TO REVEAL PHOTO, BUT NOT AFTER A DRAG */
+
+let pointerDown=null;
+let dragged=false;
+
+canvas.addEventListener('pointerdown',e=>{
+  pointerDown={
+    x:e.clientX,
+    y:e.clientY
+  };
+
+  dragged=false;
+});
+
+canvas.addEventListener('pointermove',e=>{
+  if(
+    pointerDown &&
+    (
+      Math.abs(e.clientX-pointerDown.x)>6 ||
+      Math.abs(e.clientY-pointerDown.y)>6
+    )
+  ){
+    dragged=true;
+  }
+});
+
+canvas.addEventListener('pointerup',()=>{
+  if(pointerDown && !dragged){
+    window.toggleProfile();
+  }
+
+  pointerDown=null;
+});
+
+canvas.addEventListener('pointercancel',()=>{
+  pointerDown=null;
+});
+</script>
+
+</body>
+</html>
